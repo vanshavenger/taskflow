@@ -1,0 +1,21 @@
+telemetry = false
+
+[install]
+# Spec requirement: don't download dependencies released in last 14 days
+# 14 days = 14 * 24 * 60 * 60 = 1,209,600 seconds
+minimumReleaseAge = 1209600
+
+# Pin exact versions — no caret (^) or tilde (~) ranges
+# Prevents surprise breaking changes from semver-violating packages
+exact = true
+
+# Generate human-readable text lockfile (bun.lock) for git diffs
+saveTextLockfile = true
+
+[install.cache]
+# Always resolve latest from registry, don't use stale cached manifests
+disableManifest = false
+
+[run]
+# Use Bun's built-in shell for consistent cross-platform behavior
+shell = "bun"
